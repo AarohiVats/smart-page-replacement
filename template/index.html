@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Page Replacement</title>
+</head>
+<body>
+    <h1>Smart Page Replacement using DQN</h1>
+
+    <form method="POST">
+        <label>Enter page reference string (space-separated):</label><br>
+        <input type="text" name="page_sequence" required style="width:400px;"><br><br>
+        <input type="submit" value="Predict & Compare">
+    </form>
+
+    {% if graph %}
+        <h2>Results:</h2>
+        <p><strong>DQN Hits:</strong> {{ dqn }}</p>
+        <p><strong>FIFO Hits:</strong> {{ fifo }}</p>
+        <p><strong>LRU Hits:</strong> {{ lru }}</p>
+        <img src="{{ url_for('static', filename=graph) }}" alt="Performance Graph">
+    {% endif %}
+</body>
+</html>
